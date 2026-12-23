@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaAdmin — Create Account</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2300adb5'/><text x='50' y='68' font-size='55' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>N</text></svg>" />
+
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css" />
+  <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <div class="split-auth-container">
+
+    <!-- Form Panel -->
+    <div class="split-form-side">
+      <div class="d-flex justify-content-between align-items-center">
+        <a class="sidebar-brand border-0 px-0" href="index.html">
+          <div class="brand-icon"><i class="fa-solid fa-layer-group"></i></div>
+          <h3 class="brand-title" data-en="NovaAdmin" data-ar="نوفا أدمن">NovaAdmin</h3>
+        </a>
+
+        <div class="d-flex gap-2">
+          <button type="button" id="themeToggle" class="btn-icon-control" aria-label="Toggle Theme">
+            <i class="fa-solid fa-sun"></i>
+          </button>
+          <button id="langToggle" class="btn-lang-switch" type="button">
+            <i class="fa-solid fa-globe"></i>
+            <span id="langLabel">العربية (RTL)</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="split-form-box my-auto">
+        <div class="mb-4">
+          <span class="badge-tag" data-en="Get Started" data-ar="حساب جديد">Get Started</span>
+          <h1 class="auth-title" data-en="Create Workspace Account" data-ar="إنشاء حساب جديد">Create Workspace Account</h1>
+          <p class="auth-subtitle" data-en="Register your organization or administrator profile." data-ar="سجل بيانات المنشأة أو الحساب الإداري للبدء.">
+            Register your organization or administrator profile.
+          </p>
+        </div>
+
+        <form action="index.html">
+          <div class="mb-3">
+            <label class="field-label" for="regName" data-en="Full Name / Entity" data-ar="الاسم الكامل / المنشأة">Full Name / Entity</label>
+            <div class="auth-input-group">
+              <i class="fa-solid fa-user input-icon"></i>
+              <input type="text" id="regName" class="form-control form-control-pro" placeholder="Apex Industrial Solutions" required />
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="field-label" for="regEmail" data-en="Work Email" data-ar="البريد الإلكتروني">Work Email</label>
+            <div class="auth-input-group">
+              <i class="fa-solid fa-envelope input-icon"></i>
+              <input type="email" id="regEmail" class="form-control form-control-pro" placeholder="name@company.com" required />
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="field-label" for="loginPassword" data-en="Password" data-ar="كلمة المرور">Password</label>
+            <div class="auth-input-group">
+              <i class="fa-solid fa-lock input-icon"></i>
+              <input type="password" id="loginPassword" class="form-control form-control-pro" placeholder="••••••••" required />
+              <button type="button" id="togglePasswordBtn" class="btn-toggle-pass" aria-label="Toggle password">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label class="auth-checkbox">
+              <input type="checkbox" required checked />
+              <span data-en="I agree to the Terms & Privacy Policy" data-ar="أوافق على الشروط وسياسة الخصوصية">I agree to the Terms & Privacy Policy</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn-save-pro w-100 py-2 mb-3">
+            <i class="fa-solid fa-user-plus"></i>
+            <span data-en="Create Account" data-ar="إنشاء الحساب">Create Account</span>
+          </button>
+
+          <p class="text-center text-secondary small m-0">
+            <span data-en="Already have an account?" data-ar="لديك حساب بالفعل؟">Already have an account?</span>
+            <a href="login.html" class="auth-link fw-semibold" data-en="Sign In" data-ar="تسجيل الدخول">Sign In</a>
+          </p>
+        </form>
+      </div>
+
+      <div class="text-center text-secondary small" data-en="© 2026 NovaAdmin UI Kit. All rights reserved." data-ar="© 2026 نوفا أدمن. جميع الحقوق محفوظة.">
+        © 2026 NovaAdmin UI Kit. All rights reserved.
+      </div>
+    </div>
+
+    <!-- Visual Showcase Panel -->
+    <div class="split-visual-side d-none d-lg-flex">
+      <div class="visual-glow-orb"></div>
+      <div class="visual-content">
+        <div class="showcase-glass-card mb-4">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <span class="badge bg-dark border border-secondary text-accent px-3 py-2 rounded-pill">
+              <i class="fa-solid fa-shield-check me-1"></i> Enterprise Ready
+            </span>
+            <span class="text-info fw-bold small">RTL + LTR</span>
+          </div>
+          <div class="row g-3 text-start">
+            <div class="col-6">
+              <div class="mini-kpi">
+                <span class="mini-kpi-label" data-en="UI Components" data-ar="مكونات جاهزة">UI Components</span>
+                <h4 class="mini-kpi-val">45+</h4>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="mini-kpi">
+                <span class="mini-kpi-label" data-en="Theme Modes" data-ar="أنماط العرض">Theme Modes</span>
+                <h4 class="mini-kpi-val text-accent">Dark / Light</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="fw-bold mb-3" data-en="Launch Your Admin Panel Faster" data-ar="أطلق لوحة تحكم مشروعك في وقت قياسي">
+          Launch Your Admin Panel Faster
+        </h2>
+        <p class="text-light opacity-75 m-0" data-en="Clean modular code, responsive layouts, and customizable color tokens ready for backend integration." data-ar="كود منظم وقابل للتخصيص بالكامل مع تجاوب تام لجميع الشاشات وجاهزية للربط البرمجي.">
+          Clean modular code, responsive layouts, and customizable color tokens ready for backend integration.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

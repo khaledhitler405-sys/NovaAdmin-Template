@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaAdmin — Create & Edit Record</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2300adb5'/><text x='50' y='68' font-size='55' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>N</text></svg>" />
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css" />
+  <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="appSidebar">
+      <a href="index.html" class="sidebar-brand">
+        <div class="brand-icon"><i class="fa-solid fa-layer-group"></i></div>
+        <h3 class="brand-title" data-en="NovaAdmin" data-ar="نوفا أدمن">NovaAdmin</h3>
+      </a>
+
+      <nav class="sidebar-nav">
+        <span class="sidebar-section-label" data-en="Main Menu" data-ar="القائمة الرئيسية">Main Menu</span>
+        <a href="index.html" class="sidebar-link">
+          <i class="fa-solid fa-house"></i>
+          <span class="nav-text" data-en="Dashboard" data-ar="لوحة التحكم">Dashboard</span>
+        </a>
+        <a href="reports.html" class="sidebar-link">
+          <i class="fa-solid fa-table-list"></i>
+          <span class="nav-text" data-en="All Records" data-ar="جميع السجلات">All Records</span>
+        </a>
+        <a href="forms.html" class="sidebar-link active">
+          <i class="fa-solid fa-folder-plus"></i>
+          <span class="nav-text" data-en="Create Record" data-ar="إضافة سجل">Create Record</span>
+        </a>
+        <a href="details.html" class="sidebar-link">
+          <i class="fa-solid fa-file-lines"></i>
+          <span class="nav-text" data-en="Record Details" data-ar="تفاصيل السجل">Record Details</span>
+        </a>
+
+        <span class="sidebar-section-label mt-2" data-en="Pages & Docs" data-ar="الصفحات والتوثيق">Pages & Docs</span>
+           <a href="profile.html" class="sidebar-link">
+          <i class="fa-solid fa-user-gear"></i>
+          <span class="nav-text" data-en="Profile Settings" data-ar="إعدادات الحساب">Profile Settings</span>
+        </a>
+         <a href="login.html" class="sidebar-link">
+          <i class="fa-solid fa-right-to-bracket"></i>
+          <span class="nav-text" data-en="Authentication" data-ar="تسجيل الدخول">Authentication</span>
+        </a>
+        <a href="404.html" class="sidebar-link">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <span class="nav-text" data-en="Error 404" data-ar="صفحة 404">Error 404</span>
+        </a>
+        <a href="documentation/index.html" class="sidebar-link">
+          <i class="fa-solid fa-book"></i>
+          <span class="nav-text" data-en="Documentation" data-ar="التوثيق">Documentation</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="login.html" class="sidebar-link text-danger">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span class="nav-text" data-en="Sign Out" data-ar="تسجيل خروج">Sign Out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Workspace -->
+    <div class="app-main" id="appMain">
+
+      <!-- Topbar -->
+      <header class="app-topbar">
+        <div class="d-flex align-items-center gap-3">
+          <button type="button" id="sidebarToggle" class="btn-icon-control" aria-label="Toggle Sidebar">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <span class="fw-semibold d-none d-sm-inline" data-en="Data Entry & Forms" data-ar="إدخال البيانات والنماذج">Data Entry & Forms</span>
+        </div>
+
+        <div class="d-flex align-items-center gap-2 gap-sm-3">
+                    <!-- Notifications Dropdown -->
+          <div class="dropdown na-noti-dropdown">
+            <button type="button" class="btn-icon-control position-relative" id="notiMenuBtn" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Notifications">
+              <i class="fa-solid fa-bell"></i>
+              <span class="na-noti-badge" id="notiBadgeCount">3</span>
+            </button>
+
+            <div class="dropdown-menu dropdown-menu-end na-noti-menu shadow-lg" aria-labelledby="notiMenuBtn">
+              <div class="na-noti-header d-flex justify-content-between align-items-center">
+                <span class="fw-bold" data-en="Notifications" data-ar="الإشعارات">Notifications</span>
+                <button type="button" id="markAllReadBtn" class="na-noti-clear" data-en="Mark all read" data-ar="تحديد كمقروء">Mark all read</button>
+              </div>
+
+              <div class="na-noti-list" id="notiList">
+                <a href="details.html" class="na-noti-item unread">
+                  <div class="na-noti-icon danger"><i class="fa-solid fa-circle-exclamation"></i></div>
+                  <div class="na-noti-body">
+                    <p class="na-noti-title" data-en="Compliance Deadline Overdue" data-ar="تجاوز موعد المراجعة النهائية">Compliance Deadline Overdue</p>
+                    <span class="na-noti-time" data-en="Client #104 • 15 mins ago" data-ar="العميل #104 • منذ 15 دقيقة">Client #104 • 15 mins ago</span>
+                  </div>
+                </a>
+
+                <a href="reports.html" class="na-noti-item unread">
+                  <div class="na-noti-icon success"><i class="fa-solid fa-circle-check"></i></div>
+                  <div class="na-noti-body">
+                    <p class="na-noti-title" data-en="Lab Report Verified" data-ar="تم اعتماد التقرير المعملي">Lab Report Verified</p>
+                    <span class="na-noti-time" data-en="Apex Solutions • 1 hour ago" data-ar="شركة أبيكس • منذ ساعة">Apex Solutions • 1 hour ago</span>
+                  </div>
+                </a>
+
+                <a href="forms.html" class="na-noti-item unread">
+                  <div class="na-noti-icon info"><i class="fa-solid fa-clock"></i></div>
+                  <div class="na-noti-body">
+                    <p class="na-noti-title" data-en="Scheduled Field Audit" data-ar="موعد زيارة ميدانية مجدولة">Scheduled Field Audit</p>
+                    <span class="na-noti-time" data-en="Delta Packaging • Today" data-ar="شركة دلتا • اليوم">Delta Packaging • Today</span>
+                  </div>
+                </a>
+              </div>
+
+              <div class="na-noti-footer">
+                <a href="reports.html" data-en="View All Activity" data-ar="عرض جميع النشاطات">View All Activity</a>
+              </div>
+            </div>
+          </div>
+         <div class="dropdown">
+            <button type="button" class="btn-icon-control" data-bs-toggle="dropdown" aria-label="Accent Color">
+              <i class="fa-solid fa-palette"></i>
+            </button>
+            <div class="dropdown-menu dropdown-menu-end na-noti-menu p-3" style="width: 190px;">
+              <span class="d-block small fw-bold mb-2" data-en="Accent Color" data-ar="لون الواجهة">Accent Color</span>
+              <div class="d-flex justify-content-between">
+                <button type="button" class="color-swatch" data-accent="#00adb5" data-dark="#007d84" style="background:#00adb5;"></button>
+                <button type="button" class="color-swatch" data-accent="#3b82f6" data-dark="#2563eb" style="background:#3b82f6;"></button>
+                <button type="button" class="color-swatch" data-accent="#8b5cf6" data-dark="#7c3aed" style="background:#8b5cf6;"></button>
+                <button type="button" class="color-swatch" data-accent="#10b981" data-dark="#059669" style="background:#10b981;"></button>
+              </div>
+            </div>
+          </div>
+          <button type="button" id="themeToggle" class="btn-icon-control" aria-label="Toggle Theme">
+            <i class="fa-solid fa-sun"></i>
+          </button>
+
+          <button type="button" id="langToggle" class="btn-lang-switch">
+            <i class="fa-solid fa-globe"></i>
+            <span id="langLabel">العربية (RTL)</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="container-fluid p-4 flex-grow-1">
+        <div class="glass-card">
+
+          <div class="d-flex justify-content-between align-items-center flex-wrap card-header-bar gap-3">
+            <div>
+              <span class="badge-tag" data-en="New Entry Registration" data-ar="تسجيل سجل جديد">New Entry Registration</span>
+              <h1 class="page-main-title">
+                <i class="fa-solid fa-folder-plus"></i>
+                <span data-en="Create / Edit Record" data-ar="إضافة أو تعديل سجل">Create / Edit Record</span>
+              </h1>
+            </div>
+
+            <a href="reports.html" class="btn-secondary-action">
+              <i class="fa-solid fa-arrow-left"></i>
+              <span data-en="Back to Records" data-ar="جميع السجلات">Back to Records</span>
+            </a>
+          </div>
+
+          <form id="recordForm">
+            
+            <!-- General Information -->
+            <section class="form-section">
+              <div class="form-section-title">
+                <i class="fa-solid fa-building-user"></i>
+                <span data-en="General Information" data-ar="البيانات الرئيسية">General Information</span>
+              </div>
+              <div class="row g-3">
+                <div class="col-12 col-md-6">
+                  <div class="field-box">
+                    Entity Name</label>
+                    
+                  </div>
+                </div>
+                <div class="col-12 col-md-6">
+                  <div class="field-box">
+                    Full Address</label>
+                    
+                  </div>
+                </div>
+                <div class="col-12 col-md-4">
+                  <div class="field-box">
+                    <label class="field-label" for="sectorSelect" data-en="Department / Sector" data-ar="القطاع التابع له">Department / Sector</label>
+                    <select class="form-select form-control-pro" id="sectorSelect" required>
+                      <option value="">Select Sector...</option>
+                      <option value="manufacturing">Manufacturing & Production</option>
+                      <option value="logistics">Logistics & Supply Chain</option>
+                      <option value="food">Food & Beverage Processing</option>
+                      <option value="tech">Technology & Electronics</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="col-12 col-md-4">
+                  <div class="field-box">
+                    <label class="field-label" for="contactEmail" data-en="Contact Email" data-ar="البريد الإلكتروني">Contact Email</label>
+                    <input class="form-control form-control-pro" type="email" id="contactEmail" placeholder="contact@company.com" required />
+                  </div>
+                </div>
+                <div class="col-12 col-md-4">
+                  <div class="field-box">
+                    <label class="field-label" for="contactPhone" data-en="Phone Number" data-ar="رقم الهاتف">Phone Number</label>
+                    <input class="form-control form-control-pro" type="text" id="contactPhone" placeholder="+1 (555) 234-5678" required />
+                  </div>
+                </div>
+              </div>
+            </section>
+
+           <!-- Technical & Audit Details -->
+            <section class="form-section">
+              <div class="form-section-title">
+                <i class="fa-solid fa-clipboard-check"></i>
+                <span data-en="Technical & Audit Details" data-ar="بيانات المراجعة والفحص">Technical & Audit Details</span>
+              </div>
+              <div class="row g-3">
+                <div class="col-12 col-md-4">
+                  <div class="field-box">
+                    <label class="field-label" for="referenceCode" data-en="Reference / Sample Code" data-ar="كود المرجع / العينة">Reference / Sample Code</label>
+                    <input class="form-control form-control-pro" type="text" id="referenceCode" placeholder="REF-2026-884" required />
+                  </div>
+                </div>
+                <div class="col-12 col-md-4">
+                  <div class="field-box">
+                    <label class="field-label" data-en="Active Processing System?" data-ar="هل يوجد نظام معالجة؟">Active Processing System?</label>
+                    <div class="radio-group-pro">
+                      <label class="radio-option-pro">
+                        <input type="radio" name="processingSystem" value="Yes" checked />
+                        <span data-en="Yes" data-ar="يوجد">Yes</span>
+                      </label>
+                      <label class="radio-option-pro">
+                        <input type="radio" name="processingSystem" value="No" />
+                        <span data-en="No" data-ar="لا يوجد">No</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 col-md-4">
+                  <div class="field-box">
+                    <label class="field-label" for="systemNotes" data-en="System Specification" data-ar="وصف النظام">System Specification</label>
+                    <input class="form-control form-control-pro" type="text" id="systemNotes" placeholder="Automated filtration unit v2" />
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Quality & Lab Metrics -->
+            <section class="form-section">
+              <div class="form-section-title">
+                <i class="fa-solid fa-flask-vial"></i>
+                <span data-en="Quality & Lab Metrics" data-ar="مؤشرات القياس والجودة">Quality & Lab Metrics</span>
+              </div>
+              <div class="row g-3">
+                <div class="col-12 col-sm-6 col-lg-3">
+                  <div class="field-box">
+                    <label class="field-label" for="metricA" data-en="Metric A (pH Level)" data-ar="المعيار الأول (pH)">Metric A (pH Level)</label>
+                    <input class="form-control form-control-pro" type="text" id="metricA" placeholder="7.2" />
+                  </div>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3">
+                  <div class="field-box">
+                    <label class="field-label" for="metricB" data-en="Metric B (COD)" data-ar="المعيار الثاني (COD)">Metric B (COD)</label>
+                    <input class="form-control form-control-pro" type="text" id="metricB" placeholder="850" />
+                  </div>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3">
+                  <div class="field-box">
+                    <label class="field-label" for="metricC" data-en="Metric C (BOD)" data-ar="المعيار الثالث (BOD)">Metric C (BOD)</label>
+                    <input class="form-control form-control-pro" type="text" id="metricC" placeholder="420" />
+                  </div>
+                </div>
+                <div class="col-12 col-sm-6 col-lg-3">
+                  <div class="field-box">
+                    <label class="field-label" for="metricD" data-en="Metric D (TDS)" data-ar="المعيار الرابع (TDS)">Metric D (TDS)</label>
+                    <input class="form-control form-control-pro" type="text" id="metricD" placeholder="190" />
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Schedule & Compliance Status -->
+            <section class="form-section">
+              <div class="form-section-title">
+                <i class="fa-solid fa-calendar-days"></i>
+                <span data-en="Schedule & Compliance Status" data-ar="الجدولة وحالة المطابقة">Schedule & Compliance Status</span>
+              </div>
+              <div class="row g-3">
+                <div class="col-12 col-md-4">
+                  <div class="field-box">
+                    <label class="field-label" for="auditDate" data-en="Audit Date" data-ar="تاريخ المراجعة">Audit Date</label>
+                    <input class="form-control form-control-pro" type="date" id="auditDate" required />
+                  </div>
+                </div>
+                <div class="col-12 col-md-4">
+                  <div class="field-box">
+                    <label class="field-label" for="deadlineDate" data-en="Action Deadline" data-ar="تاريخ انتهاء المهلة">Action Deadline</label>
+                    <input class="form-control form-control-pro" type="date" id="deadlineDate" required />
+                  </div>
+                </div>
+                <div class="col-12 col-md-4">
+                  <div class="field-box">
+                    <label class="field-label" data-en="Compliance Result" data-ar="نتيجة المطابقة">Compliance Result</label>
+                    <div class="radio-group-pro">
+                      <label class="radio-option-pro">
+                        <input type="radio" name="complianceStatus" value="approved" checked />
+                        <span data-en="Approved" data-ar="مطابق">Approved</span>
+                      </label>
+                      <label class="radio-option-pro">
+                        <input type="radio" name="complianceStatus" value="flagged" />
+                        <span data-en="Flagged" data-ar="مخالف">Flagged</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Billing & Settlement -->
+            <section class="form-section">
+              <div class="form-section-title">
+                <i class="fa-solid fa-money-bill-wave"></i>
+                <span data-en="Billing & Settlement" data-ar="المستحقات المالية">Billing & Settlement</span>
+              </div>
+              <div class="row g-3">
+                <div class="col-12 col-md-4">
+                  <div class="field-box">
+                    <label class="field-label" for="feeAmount" data-en="Amount / Fee ($)" data-ar="المبلغ المستحق">Amount / Fee ($)</label>
+                    <input class="form-control form-control-pro" type="number" id="feeAmount" placeholder="1500" />
+                  </div>
+                </div>
+                <div class="col-12 col-md-4">
+                  <div class="field-box">
+                    <label class="field-label" for="paymentMethod" data-en="Payment Method" data-ar="طريقة السداد">Payment Method</label>
+                    <input class="form-control form-control-pro" type="text" id="paymentMethod" placeholder="Bank Transfer / Credit Card" />
+                  </div>
+                </div>
+                <div class="col-12 col-md-4">
+                  <div class="field-box">
+                    <label class="field-label" for="remarksNote" data-en="Additional Remarks" data-ar="ملاحظات إضافية">Additional Remarks</label>
+                    <input class="form-control form-control-pro" type="text" id="remarksNote" placeholder="Verified by field inspector" />
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Submit Bar -->
+            <div class="mt-4 pt-3 d-flex flex-wrap justify-content-end gap-3 form-actions-bar">
+              <a href="reports.html" class="btn-secondary-action">
+                <i class="fa-solid fa-xmark"></i>
+                <span data-en="Cancel" data-ar="إلغاء">Cancel</span>
+              </a>
+              <button type="submit" class="btn-save-pro">
+                <i class="fa-solid fa-plus"></i>
+                <span data-en="Save Record" data-ar="حفظ السجل">Save Record</span>
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="main-footer text-center p-3 mt-auto">
+        <span data-en="Copyright © 2026 NovaAdmin. All rights reserved." data-ar="جميع حقوق الملكية محفوظة 2026 © نوفا أدمن">
+          Copyright © 2026 NovaAdmin. All rights reserved.
+        </span>
+      </footer>
+
+    </div>
+  </div>
+
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

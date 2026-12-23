@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaAdmin — Record Details</title>
+  
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2300adb5'/><text x='50' y='68' font-size='55' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>N</text></svg>" />
+
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css" />
+  <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="app-sidebar" id="appSidebar">
+      <a href="index.html" class="sidebar-brand">
+        <div class="brand-icon"><i class="fa-solid fa-layer-group"></i></div>
+        <h3 class="brand-title" data-en="NovaAdmin" data-ar="نوفا أدمن">NovaAdmin</h3>
+      </a>
+
+      <nav class="sidebar-nav">
+        <span class="sidebar-section-label" data-en="Main Menu" data-ar="القائمة الرئيسية">Main Menu</span>
+        <a href="index.html" class="sidebar-link">
+          <i class="fa-solid fa-house"></i>
+          <span class="nav-text" data-en="Dashboard" data-ar="لوحة التحكم">Dashboard</span>
+        </a>
+        <a href="reports.html" class="sidebar-link">
+          <i class="fa-solid fa-table-list"></i>
+          <span class="nav-text" data-en="All Records" data-ar="جميع السجلات">All Records</span>
+        </a>
+        <a href="forms.html" class="sidebar-link">
+          <i class="fa-solid fa-folder-plus"></i>
+          <span class="nav-text" data-en="Create Record" data-ar="إضافة سجل">Create Record</span>
+        </a>
+        <a href="details.html" class="sidebar-link active">
+          <i class="fa-solid fa-file-lines"></i>
+          <span class="nav-text" data-en="Record Details" data-ar="تفاصيل السجل">Record Details</span>
+        </a>
+         <span class="sidebar-section-label mt-2" data-en="Pages & Docs" data-ar="الصفحات والتوثيق">Pages & Docs</span>
+        <a href="profile.html" class="sidebar-link">
+          <i class="fa-solid fa-user-gear"></i>
+          <span class="nav-text" data-en="Profile Settings" data-ar="إعدادات الحساب">Profile Settings</span>
+        </a>
+        <a href="login.html" class="sidebar-link">
+          <i class="fa-solid fa-right-to-bracket"></i>
+          <span class="nav-text" data-en="Authentication" data-ar="تسجيل الدخول">Authentication</span>
+        </a>
+        <a href="404.html" class="sidebar-link">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <span class="nav-text" data-en="Error 404" data-ar="صفحة 404">Error 404</span>
+        </a>
+        <a href="documentation/index.html" class="sidebar-link">
+          <i class="fa-solid fa-book"></i>
+          <span class="nav-text" data-en="Documentation" data-ar="التوثيق">Documentation</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="login.html" class="sidebar-link text-danger">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span class="nav-text" data-en="Sign Out" data-ar="تسجيل خروج">Sign Out</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Workspace -->
+    <div class="app-main" id="appMain">
+
+      <!-- Topbar -->
+      <header class="app-topbar no-print">
+        <div class="d-flex align-items-center gap-3">
+          <button type="button" id="sidebarToggle" class="btn-icon-control" aria-label="Toggle Sidebar">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <span class="fw-semibold d-none d-sm-inline" data-en="Entity Profile & Audit Report" data-ar="ملف المنشأة وتقرير الفحص">Entity Profile & Audit Report</span>
+        </div>
+
+        <div class="d-flex align-items-center gap-2 gap-sm-3">
+                      <!-- Notifications Dropdown -->
+          <div class="dropdown na-noti-dropdown">
+            <button type="button" class="btn-icon-control position-relative" id="notiMenuBtn" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-label="Notifications">
+              <i class="fa-solid fa-bell"></i>
+              <span class="na-noti-badge" id="notiBadgeCount">3</span>
+            </button>
+
+            <div class="dropdown-menu dropdown-menu-end na-noti-menu shadow-lg" aria-labelledby="notiMenuBtn">
+              <div class="na-noti-header d-flex justify-content-between align-items-center">
+                <span class="fw-bold" data-en="Notifications" data-ar="الإشعارات">Notifications</span>
+                <button type="button" id="markAllReadBtn" class="na-noti-clear" data-en="Mark all read" data-ar="تحديد كمقروء">Mark all read</button>
+              </div>
+
+              <div class="na-noti-list" id="notiList">
+                <a href="details.html" class="na-noti-item unread">
+                  <div class="na-noti-icon danger"><i class="fa-solid fa-circle-exclamation"></i></div>
+                  <div class="na-noti-body">
+                    <p class="na-noti-title" data-en="Compliance Deadline Overdue" data-ar="تجاوز موعد المراجعة النهائية">Compliance Deadline Overdue</p>
+                    <span class="na-noti-time" data-en="Client #104 • 15 mins ago" data-ar="العميل #104 • منذ 15 دقيقة">Client #104 • 15 mins ago</span>
+                  </div>
+                </a>
+
+                <a href="reports.html" class="na-noti-item unread">
+                  <div class="na-noti-icon success"><i class="fa-solid fa-circle-check"></i></div>
+                  <div class="na-noti-body">
+                    <p class="na-noti-title" data-en="Lab Report Verified" data-ar="تم اعتماد التقرير المعملي">Lab Report Verified</p>
+                    <span class="na-noti-time" data-en="Apex Solutions • 1 hour ago" data-ar="شركة أبيكس • منذ ساعة">Apex Solutions • 1 hour ago</span>
+                  </div>
+                </a>
+
+                <a href="forms.html" class="na-noti-item unread">
+                  <div class="na-noti-icon info"><i class="fa-solid fa-clock"></i></div>
+                  <div class="na-noti-body">
+                    <p class="na-noti-title" data-en="Scheduled Field Audit" data-ar="موعد زيارة ميدانية مجدولة">Scheduled Field Audit</p>
+                    <span class="na-noti-time" data-en="Delta Packaging • Today" data-ar="شركة دلتا • اليوم">Delta Packaging • Today</span>
+                  </div>
+                </a>
+              </div>
+
+              <div class="na-noti-footer">
+                <a href="reports.html" data-en="View All Activity" data-ar="عرض جميع النشاطات">View All Activity</a>
+              </div>
+            </div>
+          </div>
+              <div class="dropdown">
+            <button type="button" class="btn-icon-control" data-bs-toggle="dropdown" aria-label="Accent Color">
+              <i class="fa-solid fa-palette"></i>
+            </button>
+            <div class="dropdown-menu dropdown-menu-end na-noti-menu p-3" style="width: 190px;">
+              <span class="d-block small fw-bold mb-2" data-en="Accent Color" data-ar="لون الواجهة">Accent Color</span>
+              <div class="d-flex justify-content-between">
+                <button type="button" class="color-swatch" data-accent="#00adb5" data-dark="#007d84" style="background:#00adb5;"></button>
+                <button type="button" class="color-swatch" data-accent="#3b82f6" data-dark="#2563eb" style="background:#3b82f6;"></button>
+                <button type="button" class="color-swatch" data-accent="#8b5cf6" data-dark="#7c3aed" style="background:#8b5cf6;"></button>
+                <button type="button" class="color-swatch" data-accent="#10b981" data-dark="#059669" style="background:#10b981;"></button>
+              </div>
+            </div>
+          </div>
+          <button type="button" id="themeToggle" class="btn-icon-control" aria-label="Toggle Theme">
+            <i class="fa-solid fa-sun"></i>
+          </button>
+
+          <button type="button" id="langToggle" class="btn-lang-switch">
+            <i class="fa-solid fa-globe"></i>
+            <span id="langLabel">العربية (RTL)</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="container-fluid p-4 flex-grow-1">
+        <div class="glass-card">
+
+          <!-- Header Bar -->
+          <div class="d-flex justify-content-between align-items-center flex-wrap card-header-bar gap-3">
+            <div>
+              <span class="badge-tag" data-en="Reference: REF-2026-884" data-ar="المرجع: REF-2026-884">Reference: REF-2026-884</span>
+              <div class="d-flex align-items-center flex-wrap gap-3">
+                <h1 class="page-main-title">
+                  <i class="fa-solid fa-building-shield"></i>
+                  <span>Apex Industrial Solutions</span>
+                </h1>
+                <span class="status-badge approved" data-en="Approved" data-ar="مطابق للمعايير">Approved</span>
+              </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 no-print">
+              <a href="forms.html" class="btn-secondary-action">
+                <i class="fa-solid fa-pen-to-square"></i>
+                <span data-en="Edit Record" data-ar="تعديل البيانات">Edit Record</span>
+              </a>
+              <button type="button" onclick="window.print()" class="btn-add-pro">
+                <i class="fa-solid fa-print"></i>
+                <span data-en="Print Dossier" data-ar="طباعة الملف">Print Dossier</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Entity Metadata Grid -->
+          <section class="form-section mt-0">
+            <div class="form-section-title">
+              <i class="fa-solid fa-address-card"></i>
+              <span data-en="Entity Profile & Contact" data-ar="بيانات المنشأة والتواصل">Entity Profile & Contact</span>
+            </div>
+            <div class="row g-3">
+              <div class="col-md-4 col-sm-6">
+                <div class="detail-item-box">
+                  <span class="detail-label" data-en="Sector / Department" data-ar="القطاع">Sector / Department</span>
+                  <div class="detail-value" data-en="Manufacturing & Production" data-ar="التصنيع والإنتاج">Manufacturing & Production</div>
+                </div>
+              </div>
+              <div class="col-md-4 col-sm-6">
+                <div class="detail-item-box">
+                  <span class="detail-label" data-en="Contact Email" data-ar="البريد الإلكتروني">Contact Email</span>
+                  <div class="detail-value">compliance@apex-ind.io</div>
+                </div>
+              </div>
+              <div class="col-md-4 col-sm-6">
+                <div class="detail-item-box">
+                  <span class="detail-label" data-en="Phone Number" data-ar="رقم الهاتف">Phone Number</span>
+                  <div class="detail-value">+1 (555) 234-5678</div>
+                </div>
+              </div>
+              <div class="col-md-8">
+                <div class="detail-item-box">
+                  <span class="detail-label" data-en="Facility Location" data-ar="عنوان الموقع">Facility Location</span>
+                  <div class="detail-value" data-en="Industrial Zone B, Plot 42, Sector 7" data-ar="المنطقة الصناعية الثانية، قطعة 42">Industrial Zone B, Plot 42, Sector 7</div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="detail-item-box">
+                  <span class="detail-label" data-en="Processing Unit" data-ar="نظام المعالجة">Processing Unit</span>
+                  <div class="detail-value text-accent" data-en="Active (Filtration v2.4)" data-ar="مُفعّل (وحدة تنقية v2.4)">Active (Filtration v2.4)</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Lab & Quality Readings -->
+          <section class="form-section">
+            <div class="form-section-title">
+              <i class="fa-solid fa-flask-vial"></i>
+              <span data-en="Laboratory & Inspection Readings" data-ar="نتائج الفحص والمؤشرات">Laboratory & Inspection Readings</span>
+            </div>
+            <div class="row g-3">
+              <div class="col-6 col-lg-3">
+                <div class="detail-item-box text-center">
+                  <span class="detail-label">pH Level</span>
+                  <div class="detail-metric">7.2</div>
+                  <small class="text-success" data-en="Normal Range" data-ar="ضمن المعدل">Normal Range</small>
+                </div>
+              </div>
+              <div class="col-6 col-lg-3">
+                <div class="detail-item-box text-center">
+                  <span class="detail-label">COD (mg/L)</span>
+                  <div class="detail-metric">840</div>
+                  <small class="text-success" data-en="Compliant" data-ar="مطابق">Compliant</small>
+                </div>
+              </div>
+              <div class="col-6 col-lg-3">
+                <div class="detail-item-box text-center">
+                  <span class="detail-label">BOD (mg/L)</span>
+                  <div class="detail-metric">410</div>
+                  <small class="text-success" data-en="Compliant" data-ar="مطابق">Compliant</small>
+                </div>
+              </div>
+              <div class="col-6 col-lg-3">
+                <div class="detail-item-box text-center">
+                  <span class="detail-label">TDS (ppm)</span>
+                  <div class="detail-metric">185</div>
+                  <small class="text-success" data-en="Optimal" data-ar="مثالي">Optimal</small>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Audit Timeline & Financial Summary -->
+          <div class="row g-4 mt-2">
+            <div class="col-lg-7">
+              <div class="form-section mt-0">
+                <div class="form-section-title">
+                  <i class="fa-solid fa-clock-rotate-left"></i>
+         <span data-en="Audit & Activity Timeline" data-ar="سجل النشاط والمراجعة">Audit & Activity Timeline</span>
+                </div>
+                <div class="na-timeline">
+                  <div class="timeline-step">
+                    <span class="timeline-dot bg-success"></span>
+                    <div class="timeline-content">
+                      <div class="d-flex justify-content-between">
+                        <strong data-en="Final Compliance Approval" data-ar="الاعتماد النهائي للمطابقة">Final Compliance Approval</strong>
+                        <small class="text-secondary">2026-12-18</small>
+                      </div>
+                      <p class="m-0 text-secondary small mt-1" data-en="All laboratory readings verified and approved by lead inspector." data-ar="تم التحقق من جميع القراءات المعملية واعتمادها.">
+                        All laboratory readings verified and approved by lead inspector.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="timeline-step">
+                    <span class="timeline-dot bg-info"></span>
+                    <div class="timeline-content">
+                      <div class="d-flex justify-content-between">
+                        <strong data-en="Field Sample Collected" data-ar="سحب العينة الميدانية">Field Sample Collected</strong>
+                        <small class="text-secondary">2026-12-12</small>
+                      </div>
+                      <p class="m-0 text-secondary small mt-1" data-en="Sample REF-2026-884 logged and dispatched for analysis." data-ar="تم تسجيل العينة وإرسالها للتحليل المعملي.">
+                        Sample REF-2026-884 logged and dispatched for analysis.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-5">
+              <div class="form-section mt-0">
+                <div class="form-section-title">
+                  <i class="fa-solid fa-receipt"></i>
+                  <span data-en="Settlement & Billing" data-ar="المستحقات والسداد">Settlement & Billing</span>
+                </div>
+                <div class="detail-item-box">
+                  <div class="d-flex justify-content-between py-2 border-bottom border-secondary border-opacity-25">
+                    <span class="text-secondary" data-en="Assessment Fee" data-ar="قيمة الرسوم">Assessment Fee</span>
+                    <strong>$1,500.00</strong>
+                  </div>
+                  <div class="d-flex justify-content-between py-2 border-bottom border-secondary border-opacity-25">
+                    <span class="text-secondary" data-en="Payment Method" data-ar="طريقة السداد">Payment Method</span>
+                    <span data-en="Bank Wire Transfer" data-ar="تحويل بنكي">Bank Wire Transfer</span>
+                  </div>
+                  <div class="d-flex justify-content-between pt-2">
+                    <span class="text-secondary" data-en="Settlement Status" data-ar="حالة السداد">Settlement Status</span>
+                    <span class="status-badge approved" data-en="Paid" data-ar="مسدد">Paid</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="main-footer text-center p-3 mt-auto no-print">
+        <span data-en="Copyright © 2026 NovaAdmin. All rights reserved." data-ar="جميع حقوق الملكية محفوظة 2026 © نوفا أدمن">
+          Copyright © 2026 NovaAdmin. All rights reserved.
+        </span>
+      </footer>
+
+    </div>
+  </div>
+
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaAdmin — Template Documentation (v2.0)</title>
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css" />
+  <link rel="stylesheet" href="../assets/vendor/fontawesome/css/all.min.css" />
+  <style>
+    body { background: #0a121a; color: #e2e8f0; font-family: 'Inter', sans-serif; line-height: 1.7; }
+    .doc-sidebar { position: fixed; top: 0; bottom: 0; left: 0; width: 260px; background: #0f1b26; border-right: 1px solid rgba(255,255,255,0.08); padding: 24px; }
+    .doc-main { margin-left: 260px; padding: 40px; max-width: 960px; }
+    .doc-link { display: block; color: #9fb3c4; text-decoration: none; padding: 8px 12px; border-radius: 8px; margin-bottom: 4px; font-size: 14px; }
+    .doc-link:hover { background: rgba(0,173,181,0.12); color: #00adb5; }
+    .doc-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 26px; margin-bottom: 28px; }
+    h1, h2, h3 { color: #ffffff; font-weight: 700; }
+    .text-accent { color: #00adb5; }
+    pre { background: #070d13; border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 16px; color: #7eeef3; font-size: 13px; overflow-x: auto; }
+    @media (max-width: 768px) { .doc-sidebar { display: none; } .doc-main { margin-left: 0; padding: 20px; } }
+  </style>
+</head>
+<body>
+
+  <aside class="doc-sidebar">
+    <h4 class="mb-4"><i class="fa-solid fa-layer-group text-accent me-2"></i>NovaAdmin Docs</h4>
+    <a href="#overview" class="doc-link">1. Overview</a>
+    <a href="#structure" class="doc-link">2. Folder Structure</a>
+    <a href="#customization" class="doc-link">3. Theme & Color Variables</a>
+    <a href="#rtl" class="doc-link">4. RTL & Language Toggle</a>
+    <a href="#credits" class="doc-link">5. Third-Party Credits</a>
+    <hr class="border-secondary" />
+    <a href="../index.html" class="btn btn-sm btn-outline-info w-100 rounded-pill mt-2">
+      <i class="fa-solid fa-arrow-left me-1"></i> Live Template Preview
+    </a>
+  </aside>
+
+  <main class="doc-main">
+    <div id="overview" class="doc-card">
+      <span class="badge bg-info text-dark mb-2">Version 2.0.0</span>
+      <h1 class="mb-3">NovaAdmin — Enterprise RTL/LTR Admin UI Kit</h1>
+      <p class="text-secondary">
+        Thank you for purchasing <strong>NovaAdmin</strong>. This template is built with clean HTML5, CSS3 custom properties, Bootstrap 5, and vanilla JavaScript—featuring built-in Dark/Light mode switching, instant RTL/LTR direction toggling, glassmorphic modals, and Chart.js analytics.
+      </p>
+    </div>
+
+    <div id="structure" class="doc-card">
+      <h3 class="mb-3"><i class="fa-solid fa-folder-tree text-accent me-2"></i>Folder Structure</h3>
+      <pre>NovaAdmin-Template/
+├── index.html
+├── reports.html
+├── forms.html
+├── details.html
+├── login.html
+├── 404.html
+├── assets/
+│   ├── css/style.css
+│   ├── js/main.js
+│   ├── js/charts-init.js
+│   └── vendor/ (bootstrap, fontawesome, chartjs)
+└── documentation/
+    └── index.html</pre>
+    </div>
+
+    <div id="customization" class="doc-card">
+      <h3 class="mb-3"><i class="fa-solid fa-palette text-accent me-2"></i>Customizing Colors & Theme</h3>
+      <p class="text-secondary">All colors for both Dark and Light modes are controlled via CSS variables at the top of <code>assets/css/style.css</code>:</p>
+      <pre>:root {
+  --accent-color: #00adb5;
+  --accent-dark: #007d84;
+  --bg-body: #0a121a;
+  --bg-surface: #0f1b26;
+}</pre>
+    </div>
+
+    <div id="rtl" class="doc-card">
+      <h3 class="mb-3"><i class="fa-solid fa-globe text-accent me-2"></i>RTL & Bilingual Support</h3>
+      <p class="text-secondary">
+        The template uses CSS logical properties (<code>margin-inline-start</code>, <code>padding-inline-end</code>) so switching the <code>dir="rtl"</code> attribute on the <code>&lt;html&gt;</code> tag flips the entire sidebar, tables, and forms automatically.
+      </p>
+    </div>
+
+    <div id="credits" class="doc-card">
+      <h3 class="mb-3"><i class="fa-solid fa-cubes text-accent me-2"></i>Sources & Credits</h3>
+      <ul class="text-secondary mb-0">
+        <li><strong>Bootstrap 5:</strong> getbootstrap.com (MIT License)</li>
+        <li><strong>FontAwesome Icons:</strong> fontawesome.com (Free License)</li>
+        <li><strong>Chart.js:</strong> chartjs.org (MIT License)</li>
+        <li><strong>Google Fonts:</strong> Inter & Cairo (Open Font License)</li>
+      </ul>
+    </div>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaAdmin — Enterprise Sign In</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+
+  <!-- Local Vendor Styles -->
+  <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.min.css" />
+  <link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css" />
+
+  <!-- Template Custom Styles -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="split-auth-body">
+
+  <div class="split-auth-container">
+    
+    <!-- Left / Start Panel: Authentication Form -->
+    <div class="split-form-side">
+      <div class="split-form-header d-flex justify-content-between align-items-center">
+        <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none" href="index.html">
+          <div class="brand-icon">
+            <i class="fa-solid fa-layer-group"></i>
+          </div>
+          <h3 class="brand-title m-0" data-en="NovaAdmin" data-ar="نوفا أدمن">NovaAdmin</h3>
+        </a>
+
+        <button id="langToggle" class="btn-lang-switch" type="button">
+          <i class="fa-solid fa-globe"></i>
+          <span id="langLabel">العربية (RTL)</span>
+        </button>
+      </div>
+
+      <div class="split-form-box my-auto">
+        <div class="mb-4">
+          <span class="badge-tag mb-2" data-en="Secure Access" data-ar="دخول آمن">Secure Access</span>
+          <h1 class="auth-title" data-en="Sign in to Dashboard" data-ar="تسجيل الدخول للوحة التحكم">Sign in to Dashboard</h1>
+          <p class="auth-subtitle" data-en="Choose your workspace portal and enter your credentials." data-ar="اختر بوابة الدخول وأدخل بيانات الحساب للمتابعة.">
+            Choose your workspace portal and enter your credentials.
+          </p>
+        </div>
+
+        <!-- Role Switcher Tabs -->
+        <div class="role-switcher mb-4" role="tablist">
+          <button type="button" class="role-tab active" data-role="admin">
+            <i class="fa-solid fa-user-shield"></i>
+            <span data-en="Administrator" data-ar="مسؤول النظام">Administrator</span>
+          </button>
+          <button type="button" class="role-tab" data-role="member">
+            <i class="fa-solid fa-building-user"></i>
+            <span data-en="Entity / Client" data-ar="منشأة / عميل">Entity / Client</span>
+          </button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" action="index.html">
+          <div class="mb-3">
+            <label class="field-label" for="loginEmail" data-en="Email Address" data-ar="البريد الإلكتروني">Email Address</label>
+            <div class="auth-input-group">
+              <i class="fa-solid fa-envelope input-icon"></i>
+              <input type="email" id="loginEmail" class="form-control form-control-pro" value="admin@novaadmin.io" placeholder="name@company.com" required />
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <label class="field-label m-0" for="loginPassword" data-en="Password" data-ar="كلمة المرور">Password</label>
+              <a href="index.html" class="auth-link" data-en="Forgot Password?" data-ar="نسيت كلمة المرور؟">Forgot Password?</a>
+            </div>
+            <div class="auth-input-group">
+              <i class="fa-solid fa-lock input-icon"></i>
+              <input type="password" id="loginPassword" class="form-control form-control-pro" value="12345678" placeholder="••••••••" required />
+              <button type="button" id="togglePasswordBtn" class="btn-toggle-pass" aria-label="Toggle password visibility">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <label class="auth-checkbox">
+              <input type="checkbox" checked />
+              <span data-en="Keep me signed in" data-ar="تذكر تسجيل دخولي">Keep me signed in</span>
+            </label>
+            <span class="role-badge-hint" id="roleHint" data-en="Admin Portal" data-ar="بوابة الإدارة">Admin Portal</span>
+          </div>
+
+          <button type="submit" class="btn-save-pro w-100 py-2">
+            <i class="fa-solid fa-right-to-bracket"></i>
+            <span data-en="Sign In" data-ar="تسجيل الدخول">Sign In</span>
+          </button>
+        </form>
+      </div>
+
+      <div class="split-form-footer text-muted" data-en="© 2026 NovaAdmin UI Kit. All rights reserved." data-ar="© 2026 نوفا أدمن. جميع الحقوق محفوظة.">
+        © 2026 NovaAdmin UI Kit. All rights reserved.
+      </div>
+    </div>
+
+    <!-- Right / End Panel: Visual Showcase -->
+    <div class="split-visual-side d-none d-lg-flex">
+      <div class="visual-glow-orb"></div>
+      <div class="visual-content">
+        <div class="showcase-glass-card mb-4">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <span class="badge bg-dark border border-secondary text-accent px-3 py-2 rounded-pill">
+              <i class="fa-solid fa-bolt me-1"></i> Real-Time Analytics
+            </span>
+            <span class="text-success fw-bold small"><i class="fa-solid fa-arrow-trend-up me-1"></i> +24.8%</span>
+          </div>
+          <div class="row g-3 text-start">
+            <div class="col-6">
+              <div class="mini-kpi">
+                <span class="mini-kpi-label" data-en="Active Audits" data-ar="عمليات نشطة">Active Audits</span>
+                <h4 class="mini-kpi-val">1,240</h4>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="mini-kpi">
+                <span class="mini-kpi-label" data-en="Compliance Rate" data-ar="نسبة المطابقة">Compliance Rate</span>
+                <h4 class="mini-kpi-val text-accent">94.2%</h4>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="visual-heading mb-3" data-en="Manage Reports & Operations Effortlessly" data-ar="إدارة التقارير والعمليات بكل احترافية وسهولة">
+          Manage Reports & Operations Effortlessly
+        </h2>
+        <p class="visual-desc" data-en="Built with clean architecture, full RTL/LTR support, and glassmorphic components ready for modern web applications." data-ar="تصميم عصري متكامل يدعم اللغتين العربية والإنجليزية مع واجهات زجاجية جاهزة للربط مع أي نظام برمجي.">
+          Built with clean architecture, full RTL/LTR support, and glassmorphic components ready for modern web applications.
+        </p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Local & Vendor Scripts -->
+  <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
